@@ -1,0 +1,87 @@
+/* The sessions of no project are under their own line: the tree's top level leaves them out while that line shows. */
+[data-coding-rail]:has([data-crew-no-project])
+	[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="session"] {
+	display: none;
+}
+
+.list {
+	gap: 0;
+}
+
+/* A line as the sidebar's own are: the same columns, height and inset, the status below the name. */
+.line {
+	display: grid;
+	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: var(--semantic-dimension-space-control-gap-large);
+	inline-size: 100%;
+	min-block-size: var(--semantic-dimension-size-medium);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: 0 var(--rail-row-end) 0 var(--rail-row-start);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+	.line:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.line:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+.lead,
+.end {
+	display: inline-flex;
+	align-items: center;
+	color: var(--semantic-color-icon-secondary);
+}
+
+.lead svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.end {
+	gap: 0.25rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.end svg {
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+}
+
+.line[aria-expanded="true"] .end svg {
+	transform: rotate(90deg);
+}
+
+.status {
+	grid-row: 2;
+	grid-column: 2 / -1;
+}
+
+@media (width < 48rem) {
+	.line {
+		min-block-size: var(--semantic-dimension-size-large);
+		font: var(--semantic-typography-ui-primary);
+	}
+}

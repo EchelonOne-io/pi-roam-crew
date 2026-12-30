@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "brandon.crew",
+	"version": "0.7.0",
+	"title": "Crew",
+	"description": "One lead chat per project that hands work to threads, each a real session, listed beside the chat.",
+	"requires": ["pi.coding", "pi.sessions", "pi.transcript"]
+}

@@ -1,0 +1,108 @@
+/* The memory: one readable column, its sections apart by space alone. */
+.memory {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2rem;
+	min-block-size: 0;
+	overflow-y: auto;
+	padding: 1.25rem max(1.25rem, calc((100% - 46rem) / 2));
+}
+
+/* Each as tall as what it holds: the column scrolls, never a section inside it. */
+.memory > section {
+	flex: none;
+}
+
+.memory h2 {
+	margin: 0 0 0.5rem;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+
+.about {
+	margin: 0 0 0.75rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* The editor fills its box and scrolls in it, so the box has a height of its own. */
+.notes {
+	box-sizing: border-box;
+	block-size: 20rem;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	padding: 0.5rem 0.75rem;
+}
+
+.entries {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.entry {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.125rem;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	padding-block: 0.625rem;
+}
+
+.entry:last-child {
+	border-block-end: 0;
+}
+
+.head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.5rem;
+	inline-size: 100%;
+}
+
+.title,
+.replaced {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.replaced {
+	color: var(--semantic-color-text-secondary);
+	text-decoration: line-through;
+}
+
+.facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.75rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.facts [data-kind-name="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.why {
+	margin: 0.25rem 0 0;
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.why > summary {
+	cursor: pointer;
+}
+
+.full {
+	max-block-size: 24rem;
+	overflow: auto;
+	padding-block: 0.5rem;
+	white-space: pre-wrap;
+}
