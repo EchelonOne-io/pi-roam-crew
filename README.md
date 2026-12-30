@@ -5,8 +5,11 @@ real Pi session with its own chat, folder and terminals, listed beside the chat 
 
 ## Install
 
-Clone this repository, then in Pi Roam's Plugins page add the folder as a source (or run
-`pi-roam plugin install <folder>`). It works beside Agents Dock 0.4.0 or newer.
+```sh
+pi-roam plugin install https://github.com/EchelonOne-io/pi-roam-crew
+```
+
+Or paste that address into **Plugins → Add plugin** in Pi Roam and click **Apply**. It works beside Agents Dock 0.4.0 or newer.
 
 ## Use it
 
